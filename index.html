@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller Rueda Libre | Reparación y venta de bicicletas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#12263A; --amarillo:#F2C230; --papel:#F6F6F1; --acero:#5B6B7A; --rojo:#D1432F; --linea:#D9DCDD;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.6}
+header{background:var(--tinta);color:var(--papel);padding:1rem 1.25rem 0}
+.marca{font-weight:800;font-size:1.5rem;letter-spacing:-.02em}
+.marca span{color:var(--amarillo)}
+nav{display:flex;gap:.25rem;overflow-x:auto;margin-top:.75rem}
+nav button{font:inherit;font-weight:600;color:var(--papel);background:none;border:0;border-bottom:4px solid transparent;padding:.6rem .9rem;cursor:pointer;white-space:nowrap}
+nav button:hover{border-color:var(--acero)}
+nav button[aria-selected="true"]{border-color:var(--amarillo);color:var(--amarillo)}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+main{max-width:960px;margin:0 auto;padding:2rem 1.25rem 3rem}
+section[hidden]{display:none}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;font-weight:800;letter-spacing:-.03em;max-width:14ch}
+h2{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;margin-bottom:1rem}
+h3{font-size:1.15rem;font-weight:600}
+p{max-width:62ch;margin-top:.75rem}
+.btn{display:inline-block;margin-top:1.5rem;background:var(--amarillo);color:var(--tinta);font:inherit;font-weight:800;padding:.8rem 1.4rem;border:0;border-radius:4px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--tinta);color:var(--amarillo)}
+.hero{display:grid;gap:2rem;align-items:center}
+@media(min-width:720px){.hero{grid-template-columns:1.2fr 1fr}}
+.hero svg{width:100%;height:auto}
+table{width:100%;border-collapse:collapse;margin-top:1rem}
+th,td{text-align:left;padding:.8rem .5rem;border-bottom:1px solid var(--linea)}
+th{font-weight:800}
+td:last-child,th:last-child{text-align:right;font-weight:600}
+.rejilla{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:1rem}
+.prod{border-left:6px solid var(--amarillo);padding:.25rem 0 .25rem 1rem}
+.prod .precio{font-weight:800;color:var(--rojo)}
+.prod p{margin-top:.25rem;font-size:.95rem;color:var(--acero)}
+.datos{display:grid;gap:.5rem;margin-top:1rem}
+.datos dt{font-weight:800}.datos dd{margin:0 0 .5rem;color:var(--acero)}
+form{display:grid;gap:.9rem;max-width:460px;margin-top:1rem}
+label{font-weight:600;display:grid;gap:.25rem}
+input,select,textarea{font:inherit;padding:.65rem;border:2px solid var(--linea);border-radius:4px;background:#fff;color:var(--tinta)}
+#aviso{margin-top:1rem;font-weight:600;color:var(--tinta);background:var(--amarillo);padding:.75rem 1rem;border-radius:4px}
+footer{border-top:1px solid var(--linea);padding:1.5rem 1.25rem;text-align:center;color:var(--acero);font-size:.9rem}
+@media(prefers-reduced-motion:no-preference){nav button{transition:border-color .15s,color .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">Taller Rueda <span>Libre</span></div>
+  <nav role="tablist" aria-label="Secciones del sitio">
+    <button role="tab" id="t-inicio" aria-controls="inicio" aria-selected="true">Inicio</button>
+    <button role="tab" id="t-servicios" aria-controls="servicios" aria-selected="false">Servicios</button>
+    <button role="tab" id="t-productos" aria-controls="productos" aria-selected="false">Productos</button>
+    <button role="tab" id="t-nosotros" aria-controls="nosotros" aria-selected="false">Nosotros</button>
+    <button role="tab" id="t-contacto" aria-controls="contacto" aria-selected="false">Contacto</button>
+  </nav>
+</header>
+
+<main>
+  <section id="inicio" role="tabpanel" aria-labelledby="t-inicio">
+    <div class="hero">
+      <div>
+        <h1>Tu bici lista para rodar hoy.</h1>
+        <p>Reparamos, ajustamos y vendemos bicicletas de ciudad, montaña y ruta. Revisión en menos de 24 horas y precio claro antes de empezar.</p>
+        <button class="btn" data-ir="contacto">Agendar revisión</button>
+      </div>
+      <svg viewBox="0 0 320 200" role="img" aria-label="Ilustración de una bicicleta">
+        <g fill="none" stroke="#12263A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="70" cy="130" r="42"/><circle cx="250" cy="130" r="42"/>
+          <path d="M70 130 L130 60 L215 60 L250 130 M130 60 L160 130 L70 130 M160 130 L215 60 M120 48 H145 M205 44 L215 60 L232 52"/>
+        </g>
+        <circle cx="160" cy="130" r="9" fill="#F2C230" stroke="#12263A" stroke-width="4"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="servicios" role="tabpanel" aria-labelledby="t-servicios" hidden>
+    <h2>Servicios</h2>
+    <p>Todos los precios incluyen mano de obra. Las refacciones se cotizan aparte y solo se cambian con tu aprobación.</p>
+    <table>
+      <thead><tr><th>Servicio</th><th>Precio</th></tr></thead>
+      <tbody>
+        <tr><td>Ajuste general (frenos y cambios)</td><td>$150</td></tr>
+        <tr><td>Parche o cambio de cámara</td><td>$80</td></tr>
+        <tr><td>Cambio de cadena y limpieza de transmisión</td><td>$220</td></tr>
+        <tr><td>Alineado de ruedas</td><td>$120</td></tr>
+        <tr><td>Servicio completo (desarme y lubricación)</td><td>$450</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="productos" role="tabpanel" aria-labelledby="t-productos" hidden>
+    <h2>Productos</h2>
+    <div class="rejilla">
+      <article class="prod"><h3>Bicicleta urbana rodada 26</h3><p class="precio">$3,200</p><p>Cambio de 7 velocidades, ideal para ir al trabajo o a la escuela.</p></article>
+      <article class="prod"><h3>Bicicleta de montaña rodada 29</h3><p class="precio">$5,800</p><p>Suspensión delantera y frenos de disco.</p></article>
+      <article class="prod"><h3>Casco ajustable</h3><p class="precio">$350</p><p>Ligero, con ventilación y ajuste trasero.</p></article>
+      <article class="prod"><h3>Luces delantera y trasera</h3><p class="precio">$180</p><p>Recargables por USB, visibles a 200 metros.</p></article>
+      <article class="prod"><h3>Candado de cable</h3><p class="precio">$140</p><p>1.2 m de largo, con llave.</p></article>
+      <article class="prod"><h3>Bomba de piso</h3><p class="precio">$220</p><p>Manómetro integrado y válvula universal.</p></article>
+    </div>
+  </section>
+
+  <section id="nosotros" role="tabpanel" aria-labelledby="t-nosotros" hidden>
+    <h2>Nosotros</h2>
+    <p>Rueda Libre nació en 2015 en un garaje con dos caballetes y muchas ganas de arreglar bicicletas. Hoy somos un equipo de cuatro mecánicos que atiende a estudiantes, repartidores y ciclistas de fin de semana.</p>
+    <p>Creemos que una bici bien ajustada se usa más y dura más años. Por eso explicamos cada reparación y devolvemos las piezas cambiadas.</p>
+    <dl class="datos">
+      <dt>Misión</dt><dd>Mantener más bicicletas en la calle con reparaciones honestas y accesibles.</dd>
+      <dt>Visión</dt><dd>Ser el taller de confianza de cada colonia de la ciudad.</dd>
+      <dt>Valores</dt><dd>Honestidad, puntualidad y respeto por el tiempo del cliente.</dd>
+    </dl>
+  </section>
+
+  <section id="contacto" role="tabpanel" aria-labelledby="t-contacto" hidden>
+    <h2>Contacto</h2>
+    <dl class="datos">
+      <dt>Horario</dt><dd>Lunes a sábado, 9:00 a 19:00</dd>
+      <dt>Dirección</dt><dd>Calle Principal 123, Col. Centro</dd>
+      <dt>Teléfono</dt><dd>(000) 000 0000</dd>
+    </dl>
+    <h3>Agenda tu revisión</h3>
+    <form id="formulario">
+      <label>Nombre<input name="nombre" required autocomplete="name"></label>
+      <label>Teléfono<input name="telefono" type="tel" required autocomplete="tel"></label>
+      <label>Servicio
+        <select name="servicio" required>
+          <option value="">Elige uno</option>
+          <option>Ajuste general</option><option>Cambio de cámara</option><option>Cadena y transmisión</option><option>Servicio completo</option>
+        </select>
+      </label>
+      <label>Comentarios<textarea name="comentarios" rows="3"></textarea></label>
+      <button class="btn" type="submit">Enviar solicitud</button>
+    </form>
+    <p id="aviso" role="status" hidden></p>
+  </section>
+</main>
+
+<footer>&copy; 2026 Taller Rueda Libre. Práctica escolar.</footer>
+
+<script>
+const pestanas = [...document.querySelectorAll('[role="tab"]')];
+const paneles = [...document.querySelectorAll('[role="tabpanel"]')];
+
+function mostrar(id, enfocar) {
+  if (!document.getElementById(id)) id = 'inicio';
+  pestanas.forEach(t => t.setAttribute('aria-selected', t.getAttribute('aria-controls') === id));
+  paneles.forEach(p => p.hidden = p.id !== id);
+  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  if (enfocar) window.scrollTo({top: 0});
+}
+pestanas.forEach(t => t.addEventListener('click', () => mostrar(t.getAttribute('aria-controls'), true)));
+document.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', () => mostrar(b.dataset.ir, true)));
+window.addEventListener('hashchange', () => mostrar(location.hash.slice(1)));
+mostrar(location.hash.slice(1) || 'inicio');
+
+document.getElementById('formulario').addEventListener('submit', e => {
+  e.preventDefault();
+  const nombre = new FormData(e.target).get('nombre');
+  const aviso = document.getElementById('aviso');
+  aviso.textContent = 'Gracias, ' + nombre + '. Te llamaremos para confirmar tu cita.';
+  aviso.hidden = false;
+  e.target.reset();
+});
+</script>
+</body>
+</html>
