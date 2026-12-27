@@ -140,7 +140,7 @@
           camera-controls
           touch-action="pan-y"
           autoplay
-          camera-orbit="40deg 68deg 7.5m"
+          camera-orbit="40deg 68deg 3.5m"
           camera-target="0.3m 0.1m 0.6m"
           min-camera-orbit="auto auto 0.8m"
           max-camera-orbit="auto auto 20m"
@@ -162,6 +162,7 @@
       <div class="controls">
         <button class="btn" id="btnPlay" type="button">Pausar animación</button>
         <button class="btn" id="btnRestart" type="button">Reiniciar</button>
+        <button class="btn on" id="btnFollow" type="button">Seguir carro</button>
         <button class="btn" id="btnSpin" type="button">Girar solo</button>
         <div class="timeline" id="timeline" title="Línea de tiempo de la animación"><i id="timelineBar"></i></div>
       </div>
@@ -247,10 +248,58 @@
       if (mv.duration) mv.currentTime = ratio * mv.duration;
     });
 
+    /* ---------- Cámara que sigue al carro ----------
+       Posición del carro en Blender (frame, x, y), ya reducida al 10 %.
+       Blender (x, y) -> visor 3D (x, -y).  */
+    const FPS = 24;
+    const ESC = 0.1;            // debe coincidir con ESCALA_AR del script
+    const DESFASE_FRAMES = 0;   // si la cámara va adelantada o atrasada, ajusta este número
+    const PATH = [
+      [1,   0,   -14],
+      [40,  0,    -4],
+      [60,  1.2,  0.2],
+      [80,  4,    2],
+      [100, 6,    2.4],
+      [230, 6,    2.4]
+    ];
+    function carAt(frame) {
+      if (frame <= PATH[0][0]) return PATH[0];
+      for (let i = 1; i < PATH.length; i++) {
+        if (frame <= PATH[i][0]) {
+          const a = PATH[i - 1], b = PATH[i];
+          let t = (frame - a[0]) / (b[0] - a[0]);
+          t = t * t * (3 - 2 * t);               // suavizado
+          return [frame, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+        }
+      }
+      return PATH[PATH.length - 1];
+    }
+
+    const btnFollow = document.getElementById('btnFollow');
+    let follow = true;
+    btnFollow.addEventListener('click', () => {
+      follow = !follow;
+      btnFollow.classList.toggle('on', follow);
+      if (follow) {
+        mv.cameraOrbit = '40deg 68deg 3.5m';
+      } else {
+        mv.cameraTarget = '0.3m 0.1m 0.6m';      // vista general
+        mv.cameraOrbit = '40deg 68deg 7.5m';
+      }
+    });
+
+    function followCar() {
+      if (!follow || !mv.loaded) return;
+      const frame = 1 + (mv.currentTime || 0) * FPS + DESFASE_FRAMES;
+      const p = carAt(frame);
+      mv.cameraTarget = (p[1] * ESC) + 'm 0.06m ' + (-p[2] * ESC) + 'm';
+    }
+
     (function tick() {
       if (mv.duration) {
         timelineBar.style.width = (mv.currentTime / mv.duration * 100) + '%';
       }
+      followCar();
       requestAnimationFrame(tick);
     })();
   </script>
