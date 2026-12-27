@@ -132,7 +132,7 @@
     <main class="card">
       <div class="stage">
         <model-viewer id="car"
-          src="carro.glb?v=4"
+          src="carro.glb?v=5"
           alt="Carro low-poly animado que derrapa, abre el cofre y explota"
           ar
           ar-modes="webxr scene-viewer quick-look"
@@ -140,6 +140,11 @@
           camera-controls
           touch-action="pan-y"
           autoplay
+          camera-orbit="40deg 68deg 7.5m"
+          camera-target="0.3m 0.1m 0.6m"
+          min-camera-orbit="auto auto 0.8m"
+          max-camera-orbit="auto auto 20m"
+          interaction-prompt="none"
           shadow-intensity="1.2"
           exposure="1.1"
           environment-image="neutral">
@@ -251,3 +256,4 @@
   </script>
 </body>
 </html>
+
